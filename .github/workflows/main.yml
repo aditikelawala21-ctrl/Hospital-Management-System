@@ -1,0 +1,26 @@
+name: Hospital Project Workflow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          test -f index.html
+          test -f patient.html
+          test -f doctor.html
+          test -f appointment.html
+          test -f README.md
+
+      - name: Success Message
+        run: echo "Hospital Management Project Build Successful"
